@@ -1,0 +1,6 @@
+[dotenv@17.2.3] injecting env (2) from .env.local -- tip: 👥 sync secrets across teammates & machines: https://dotenvx.com/ops
+OPENROUTER: undefined
+HF: undefined
+DEV API running on http://localhost:3000
+OPENROUTER: false
+HF: false

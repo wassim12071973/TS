@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WB FileTranslate | Privacy-First Document Translation</title>
+    <meta name="description" content="Translate PDF, DOCX files instantly in your browser. No accounts, no uploads, complete privacy.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌐</text></svg>">
+</head>
+<body>
+   <!-- Header -->
+    <header class="workspace-header">
+        <div class="header-container">
+            <a href="#" class="header-logo" data-page="home">
+                <div class="logo-icon">🌐</div>
+                <div class="logo-text">
+                    <span class="logo-primary">WB</span>
+                    <span class="logo-secondary">FileTranslate</span>
+                </div>
+            </a>
+            
+            <nav class="header-nav">
+                <a href="#" class="nav-link active" data-page="home">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="#" class="nav-link" data-page="about">
+                    <i class="fas fa-info-circle"></i>
+                    <span>About</span>
+                </a>
+                <a href="#" class="nav-link" data-page="privacy">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Privacy</span>
+                </a>
+                <a href="#" class="nav-link" data-page="contact">
+                    <i class="fas fa-envelope"></i>
+                    <span>Contact</span>
+                </a>
+            </nav>
+
+            <div class="header-actions">
+                <button id="themeToggle" class="theme-toggle icon-only" aria-label="Toggle dark/light mode">
+                    <span class="theme-icon">
+                        <i class="fas fa-moon"></i>
+                    </span>
+                    <span class="theme-text">Dark Mode</span>
+                </button>
+
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-container">
+            <a href="#" class="mobile-nav-link active" data-page="home">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="#" class="mobile-nav-link" data-page="about">
+                <i class="fas fa-info-circle"></i>
+                <span>About</span>
+            </a>
+            <a href="#" class="mobile-nav-link" data-page="privacy">
+                <i class="fas fa-shield-alt"></i>
+                <span>Privacy</span>
+            </a>
+            <a href="#" class="mobile-nav-link" data-page="contact">
+                <i class="fas fa-envelope"></i>
+                <span>Contact</span>
+            </a>
+            <button class="mobile-upload-cta" id="mobileUploadTrigger">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <span>Translate Now</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Page Container -->
+    <main class="page-container">
+        <!-- Home Page -->
+        <section id="home-page" class="page active">
+            <!-- Hero Section -->
+            <div class="hero-section">
+                <div class="hero-container">
+                    <div class="hero-content">
+                        <h1 class="hero-title">
+                            Translate Documents
+                            <span class="gradient-text">Privately</span>
+                            <br>In Your Browser
+                        </h1>
+                        <p class="hero-subtitle">
+                            WB FileTranslate keeps your files secure by processing everything locally. 
+                            No accounts, no uploads, no data collection.
+                        </p>
+                        <div class="hero-actions">
+                            <button class="btn-primary btn-hero" id="startTranslateBtn">
+  <i class="fa-solid fa-file-lines"></i>
+  <span>Start Translating</span>
+</button>
+
+                            <button class="btn-secondary btn-hero" id="howItWorksBtn">
+                                <i class="fas fa-play-circle"></i>
+                                <span>How It Works</span>
+                            </button>
+                        </div>
+                        <div class="hero-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">100%</div>
+                                <div class="stat-label">Local Processing</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">0</div>
+                                <div class="stat-label">Files Uploaded</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">2,500+</div>
+                                <div class="stat-label">Languages</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="visual-card">
+                            <div class="card-header">
+                                <div class="card-header-icon">
+                                    <i class="fas fa-globe"></i>
+                                </div>
+                                <div class="card-header-text">
+                                    <div class="card-title">Secure Translation</div>
+                                    <div class="card-subtitle">Files stay in your browser</div>
+                                </div>
+                            </div>
+                            <div class="card-visual">
+                                <div class="file-preview">
+                                    <div class="file-icon pdf">
+                                        <i class="fas fa-file-pdf"></i>
+                                    </div>
+                                    <div class="file-info">
+                                        <div class="file-name">document.pdf</div>
+                                        <div class="file-size">2.4 MB • 8 pages</div>
+                                    </div>
+                                    <div class="file-action">
+                                        <i class="fas fa-arrow-right"></i>
+                                    </div>
+                                    <div class="file-icon docx">
+                                        <i class="fas fa-file-word"></i>
+                                    </div>
+                                    <div class="file-info">
+                                        <div class="file-name">translated.docx</div>
+                                        <div class="file-size">Spanish • Ready</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Features Section -->
+            <div class="features-section">
+                <div class="section-container">
+                    <h2 class="section-title">Why Choose WB FileTranslate</h2>
+                    <p class="section-subtitle">Built with privacy, speed, and simplicity in mind</p>
+                    
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-user-shield"></i>
+                            </div>
+                            <h3 class="feature-title">Privacy First</h3>
+                            <p class="feature-desc">Your documents never leave your browser. No server uploads, no data storage, no tracking.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <h3 class="feature-title">Lightning Fast</h3>
+                            <p class="feature-desc">Process documents locally without internet delays. Perfect for weak connections.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-globe-americas"></i>
+                            </div>
+                            <h3 class="feature-title">Global Access</h3>
+                            <p class="feature-desc">Supports 2,500+ language pairs. No regional restrictions or content filtering.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-wallet"></i>
+                            </div>
+                            <h3 class="feature-title">Completely Free</h3>
+                            <p class="feature-desc">No accounts, no credit cards, no subscriptions. Translate unlimited documents.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Section -->
+            <div class="cta-section">
+                <div class="section-container">
+                    <div class="cta-card">
+                        <div class="cta-content">
+                            <h2 class="cta-title">Ready to translate securely?</h2>
+                            <p class="cta-subtitle">Join students, translators, and businesses who trust their documents with us.</p>
+      <button class="cta-button" id="ctaUploadTrigger" aria-label="Start translating documents">
+    <span class="cta-icon">
+        <i class="fas fa-file-import"></i>
+    </span>
+    <span class="cta-text">
+        <strong>Start Translating</strong>
+        <small>PDF & Word · Free</small>
+    </span>
+</button>
+
+
+
+                        </div>
+                        <div class="cta-visual">
+                            <div class="cta-visual-icon">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Page -->
+        <section id="about-page" class="page">
+            <div class="about-section">
+                <div class="section-container">
+                    <div class="page-header">
+                        <h1 class="page-title">About WB FileTranslate</h1>
+                        <p class="page-subtitle">Our mission to make document translation private and accessible for everyone</p>
+                    </div>
+                    
+                    <div class="about-content">
+                        <div class="about-card">
+                            <h2 class="about-card-title">
+                                <i class="fas fa-heart"></i>
+                                Product Philosophy
+                            </h2>
+                            <p class="about-card-text">
+                                In a world where data privacy is increasingly compromised, we believe translation tools should respect user confidentiality. Traditional translation services upload your documents to their servers, storing sensitive information and creating privacy risks.
+                            </p>
+                            <p class="about-card-text">
+                                WB FileTranslate was born from a simple idea: what if we could provide powerful translation technology that runs entirely in your browser? No accounts, no subscriptions, no data collection—just pure utility with maximum privacy.
+                            </p>
+                        </div>
+                        
+                        <div class="about-card">
+                            <h2 class="about-card-title">
+                                <i class="fas fa-shield-alt"></i>
+                                Privacy-First Design
+                            </h2>
+                            <p class="about-card-text">
+                                Every aspect of our product is designed with privacy as the core principle:
+                            </p>
+                            <ul class="about-list">
+                                <li>
+                                    <i class="fas fa-check-circle"></i>
+                                    <strong>No File Uploads:</strong> Documents are processed locally in your browser
+                                </li>
+                                <li>
+                                    <i class="fas fa-check-circle"></i>
+                                    <strong>No Account Required:</strong> Use immediately without any sign-up
+                                </li>
+                                <li>
+                                    <i class="fas fa-check-circle"></i>
+                                    <strong>No Tracking:</strong> We don't use cookies or analytics that track you
+                                </li>
+                                <li>
+                                    <i class="fas fa-check-circle"></i>
+                                    <strong>No Data Storage:</strong> Files are deleted from memory after processing
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="about-card">
+                            <h2 class="about-card-title">
+                                <i class="fas fa-cogs"></i>
+                                How It Works
+                            </h2>
+                            <p class="about-card-text">
+                                Our technology breaks down the translation process into four secure steps, all happening in your browser:
+                            </p>
+                            
+                            <div class="process-timeline">
+                                <div class="process-step">
+                                    <div class="step-number">1</div>
+                                    <div class="step-content">
+                                        <h3 class="step-title">Extract</h3>
+                                        <p class="step-desc">Text is extracted from your document using browser-based libraries. The file never leaves your device.</p>
+                                    </div>
+                                </div>
+                                <div class="process-step">
+                                    <div class="step-number">2</div>
+                                    <div class="step-content">
+                                        <h3 class="step-title">Split</h3>
+                                        <p class="step-desc">For larger documents, content is split into manageable chunks for accurate translation.</p>
+                                    </div>
+                                </div>
+                                <div class="process-step">
+                                    <div class="step-number">3</div>
+                                    <div class="step-content">
+                                        <h3 class="step-title">Translate</h3>
+                                        <p class="step-desc">Translation happens locally using advanced browser-based translation models.</p>
+                                    </div>
+                                </div>
+                                <div class="process-step">
+                                    <div class="step-number">4</div>
+                                    <div class="step-content">
+                                        <h3 class="step-title">Merge</h3>
+                                        <p class="step-desc">Translated text is merged back into the original document format, preserving layout and formatting.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="about-card">
+                            <h2 class="about-card-title">
+                                <i class="fas fa-users"></i>
+                                Who It's For
+                            </h2>
+                            <div class="audience-grid">
+                                <div class="audience-item">
+                                    <div class="audience-icon">
+                                        <i class="fas fa-graduation-cap"></i>
+                                    </div>
+                                    <h3 class="audience-title">Students</h3>
+                                    <p class="audience-desc">Translate academic papers and research privately</p>
+                                </div>
+                                <div class="audience-item">
+                                    <div class="audience-icon">
+                                        <i class="fas fa-laptop-code"></i>
+                                    </div>
+                                    <h3 class="audience-title">Freelancers</h3>
+                                    <p class="audience-desc">Handle client documents with complete confidentiality</p>
+                                </div>
+                                <div class="audience-item">
+                                    <div class="audience-icon">
+                                        <i class="fas fa-language"></i>
+                                    </div>
+                                    <h3 class="audience-title">Translators</h3>
+                                    <p class="audience-desc">Quickly translate documents without compromising security</p>
+                                </div>
+                                <div class="audience-item">
+                                    <div class="audience-icon">
+                                        <i class="fas fa-briefcase"></i>
+                                    </div>
+                                    <h3 class="audience-title">Businesses</h3>
+                                    <p class="audience-desc">Translate sensitive documents without cloud exposure</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Privacy Page -->
+        <section id="privacy-page" class="page">
+            <div class="privacy-section">
+                <div class="section-container">
+                    <div class="page-header">
+                        <h1 class="page-title">Privacy & Security</h1>
+                        <p class="page-subtitle">Our commitment to your data privacy and security</p>
+                    </div>
+                    
+                    <div class="privacy-content">
+                        <div class="privacy-hero">
+                            <div class="privacy-hero-icon">
+                                <i class="fas fa-user-shield"></i>
+                            </div>
+                            <h2 class="privacy-hero-title">Your Documents Never Leave Your Browser</h2>
+                            <p class="privacy-hero-subtitle">Unlike other translation services, we don't upload your files to any server.</p>
+                        </div>
+                        
+                        <div class="privacy-grid">
+                            <div class="privacy-card">
+                                <div class="privacy-card-icon">
+                                    <i class="fas fa-server"></i>
+                                </div>
+                                <h3 class="privacy-card-title">No Server Processing</h3>
+                                <p class="privacy-card-text">
+                                    All translation work happens locally in your browser using WebAssembly and JavaScript. No file data is transmitted over the internet.
+                                </p>
+                            </div>
+                            
+                            <div class="privacy-card">
+                                <div class="privacy-card-icon">
+                                    <i class="fas fa-database"></i>
+                                </div>
+                                <h3 class="privacy-card-title">No Data Storage</h3>
+                                <p class="privacy-card-text">
+                                    We don't store your documents on any server. Once you close the browser tab, all document data is permanently deleted from memory.
+                                </p>
+                            </div>
+                            
+                            <div class="privacy-card">
+                                <div class="privacy-card-icon">
+                                    <i class="fas fa-cookie"></i>
+                                </div>
+                                <h3 class="privacy-card-title">No Tracking Cookies</h3>
+                                <p class="privacy-card-text">
+                                    We don't use tracking cookies, analytics, or any user profiling. Your usage remains completely anonymous.
+                                </p>
+                            </div>
+                            
+                            <div class="privacy-card">
+                                <div class="privacy-card-icon">
+                                    <i class="fas fa-user-times"></i>
+                                </div>
+                                <h3 class="privacy-card-title">No Account Required</h3>
+                                <p class="privacy-card-text">
+                                    Use our service immediately without creating an account. We don't ask for your email, name, or any personal information.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="privacy-statement">
+                            <h2 class="privacy-statement-title">Privacy Statement</h2>
+                            <div class="privacy-statement-content">
+                                <p>
+                                    WB FileTranslate is committed to protecting your privacy. Our service is designed to process documents entirely within your web browser, eliminating the need to upload files to external servers.
+                                </p>
+                                <p>
+                                    <strong>Data Processing:</strong> All translation processing occurs locally on your device using modern web technologies. Text extraction, translation, and document reconstruction happen without transmitting document content over the internet.
+                                </p>
+                                <p>
+                                    <strong>Information Collection:</strong> We do not collect, store, or have access to your documents or their contents. We do not require registration or personal information to use our service.
+                                </p>
+                                <p>
+                                    <strong>Technical Implementation:</strong> Our service uses client-side JavaScript and WebAssembly to perform translations. The only network requests made are for loading the application itself and translation models (when needed), which do not contain your document data.
+                                </p>
+                                <p>
+                                    <strong>Transparency:</strong> Our source code is openly verifiable, and we welcome technical review of our privacy-preserving architecture.
+                                </p>
+                                <p>
+                                    <strong>Changes:</strong> Any future changes to this privacy policy will maintain our core principle of processing documents locally in the browser.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="privacy-comparison">
+                            <h2 class="privacy-comparison-title">How We Compare</h2>
+                            <div class="comparison-table">
+                                <div class="comparison-header">
+                                    <div class="comparison-feature">Feature</div>
+                                    <div class="comparison-us">WB FileTranslate</div>
+                                    <div class="comparison-them">Traditional Services</div>
+                                </div>
+                                <div class="comparison-row">
+                                    <div class="comparison-feature">File Upload to Server</div>
+                                    <div class="comparison-us">
+                                        <i class="fas fa-times-circle no"></i>
+                                        Never
+                                    </div>
+                                    <div class="comparison-them">
+                                        <i class="fas fa-check-circle yes"></i>
+                                        Always
+                                    </div>
+                                </div>
+                                <div class="comparison-row">
+                                    <div class="comparison-feature">Account Required</div>
+                                    <div class="comparison-us">
+                                        <i class="fas fa-times-circle no"></i>
+                                        No
+                                    </div>
+                                    <div class="comparison-them">
+                                        <i class="fas fa-check-circle yes"></i>
+                                        Usually
+                                    </div>
+                                </div>
+                                <div class="comparison-row">
+                                    <div class="comparison-feature">Data Storage</div>
+                                    <div class="comparison-us">
+                                        <i class="fas fa-times-circle no"></i>
+                                        None
+                                    </div>
+                                    <div class="comparison-them">
+                                        <i class="fas fa-check-circle yes"></i>
+                                        30-90 days typically
+                                    </div>
+                                </div>
+                                <div class="comparison-row">
+                                    <div class="comparison-feature">Tracking & Analytics</div>
+                                    <div class="comparison-us">
+                                        <i class="fas fa-times-circle no"></i>
+                                        None
+                                    </div>
+                                    <div class="comparison-them">
+                                        <i class="fas fa-check-circle yes"></i>
+                                        Extensive
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Page -->
+        <section id="contact-page" class="page">
+            <div class="contact-section">
+                <div class="section-container">
+                    <div class="page-header">
+                        <h1 class="page-title">Contact Us</h1>
+                        <p class="page-subtitle">Get in touch with questions, feedback, or partnership inquiries</p>
+                    </div>
+                    
+                    <div class="contact-content">
+                        <div class="contact-info">
+                            <div class="contact-card">
+                                <div class="contact-card-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <h3 class="contact-card-title">Email Us</h3>
+                                <p class="contact-card-text">
+                                    For general inquiries, feedback, or questions about our technology.
+                                </p>
+                                <div class="contact-card-action">
+                                    <button class="btn-secondary btn-contact" id="emailButton">
+                                        <i class="fas fa-paper-plane"></i>
+                                        <span>Compose Email</span>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-card">
+                                <div class="contact-card-icon">
+                                    <i class="fas fa-bug"></i>
+                                </div>
+                                <h3 class="contact-card-title">Report Issues</h3>
+                                <p class="contact-card-text">
+                                    Found a bug or having technical issues? Let us know so we can fix it.
+                                </p>
+                                <div class="contact-card-action">
+                                    <button class="btn-secondary btn-contact" id="issueButton">
+                                        <i class="fas fa-exclamation-circle"></i>
+                                        <span>Report Problem</span>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-card">
+                                <div class="contact-card-icon">
+                                    <i class="fas fa-lightbulb"></i>
+                                </div>
+                                <h3 class="contact-card-title">Suggest Features</h3>
+                                <p class="contact-card-text">
+                                    Have ideas to improve WB FileTranslate? We'd love to hear them.
+                                </p>
+                                <div class="contact-card-action">
+                                    <button class="btn-secondary btn-contact" id="suggestionButton">
+                                        <i class="fas fa-lightbulb"></i>
+                                        <span>Share Idea</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-form-container">
+                            <div class="contact-form-card">
+                                <h2 class="contact-form-title">Send us a message</h2>
+                                <p class="contact-form-subtitle">
+                                    Fill out the form below and we'll get back to you as soon as possible.
+                                </p>
+                                
+                                <form class="contact-form" id="contactForm">
+                                    <div class="form-group">
+                                        <label for="name" class="form-label">
+                                            <i class="fas fa-user"></i>
+                                            <span>Your Name</span>
+                                        </label>
+                                        <input type="text" id="name" class="form-input" placeholder="Enter your name">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="email" class="form-label">
+                                            <i class="fas fa-envelope"></i>
+                                            <span>Email Address</span>
+                                        </label>
+                                        <input type="email" id="email" class="form-input" placeholder="you@example.com">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="subject" class="form-label">
+                                            <i class="fas fa-tag"></i>
+                                            <span>Subject</span>
+                                        </label>
+                                        <select id="subject" class="form-select">
+                                            <option value="" selected disabled>Select a subject</option>
+                                            <option value="general">General Inquiry</option>
+                                            <option value="technical">Technical Support</option>
+                                            <option value="feature">Feature Request</option>
+                                            <option value="partnership">Partnership Opportunity</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="message" class="form-label">
+                                            <i class="fas fa-comment-alt"></i>
+                                            <span>Message</span>
+                                        </label>
+                                        <textarea id="message" class="form-textarea" rows="5" placeholder="Type your message here..."></textarea>
+                                    </div>
+                                    
+                                    <div class="form-actions">
+                                        <button type="submit" class="btn-primary btn-form">
+                                            <i class="fas fa-paper-plane"></i>
+                                            <span>Send Message</span>
+                                        </button>
+                                        <button type="reset" class="btn-secondary btn-form">
+                                            <i class="fas fa-redo"></i>
+                                            <span>Clear Form</span>
+                                        </button>
+                                    </div>
+                                </form>
+                                
+                                <div class="contact-note">
+                                    <i class="fas fa-info-circle"></i>
+                                    <p>
+                                        <strong>Note:</strong> This contact form is a frontend demonstration. In a production environment, this would connect to a backend service. For now, use the email buttons above to contact us via your email client.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="#" class="footer-logo" data-page="home">
+                    <div class="logo-icon">🌐</div>
+                    <div class="logo-text">
+                        <span class="logo-primary">WB</span>
+                        <span class="logo-secondary">FileTranslate</span>
+                    </div>
+                </a>
+                <p class="footer-tagline">
+                    Privacy-first document translation in your browser.
+                </p>
+                <div class="footer-social">
+                    <a href="https://t.me/wassim_bah" class="social-link social-telegram" aria-label="Telegram" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-telegram-plane"></i>
+                    </a>
+                    <a href="https://www.instagram.com/wassim__bah__16/" class="social-link social-instagram" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://github.com/wassim12071973" class="social-link social-github" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-github"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <div class="footer-link-group">
+                    <h3 class="footer-link-title">Product</h3>
+                    <a href="workspace-info.html" class="footer-link">Workspace</a>
+                    <a href="features.html" class="footer-link">Features</a>
+                    <a href="pricing.html" class="footer-link">Pricing</a>
+                    <a href="faq.html" class="footer-link">FAQ</a>
+                </div>
+                
+                <div class="footer-link-group">
+                    <h3 class="footer-link-title">Resources</h3>
+                    <a href="documentation.html" class="footer-link">Documentation</a>
+                    <a href="api-reference.html" class="footer-link">API</a>
+                    <a href="support.html" class="footer-link">Support</a>
+                    <a href="community.html" class="footer-link">Community</a>
+                </div>
+                
+                <div class="footer-link-group">
+                    <h3 class="footer-link-title">Company</h3>
+                    <a href="about.html" class="footer-link">About</a>
+                    <a href="privacy.html" class="footer-link">Privacy</a>
+                    <a href="terms.html" class="footer-link">Terms</a>
+                    <a href="contact.html" class="footer-link">Contact</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="footer-bottom-container">
+                <p class="footer-copyright">
+                    &copy; <span id="currentYear">2024</span> WB FileTranslate. All rights reserved.
+                </p>
+                <p class="footer-built">
+                    Built with <i class="fas fa-heart"></i> for privacy-conscious users worldwide.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification Toast (Structure Only) -->
+    <div class="toast-container" id="toastContainer">
+        <!-- Toast notifications will be inserted here by JavaScript -->
+    </div>
+
+    <!-- Upload Modal (Structure Only) -->
+    <div class="modal-overlay" id="uploadModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2 class="modal-title">Translate Document</h2>
+                <button class="modal-close" id="modalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-content">
+                <!-- Modal content will be populated by JavaScript -->
+                <div class="modal-placeholder">
+                    <div class="placeholder-icon">
+                        <i class="fas fa-file-import"></i>
+                    </div>
+                    <h3 class="placeholder-title">Document Translation</h3>
+                    <p class="placeholder-text">
+                        This modal will contain the translation interface when JavaScript is enabled.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Language Selection Modal (Structure Only) -->
+    <div class="modal-overlay" id="languageModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2 class="modal-title">Select Languages</h2>
+                <button class="modal-close" id="languageModalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-content">
+                <!-- Language selection will be populated by JavaScript -->
+                <div class="modal-placeholder">
+                    <div class="placeholder-icon">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <h3 class="placeholder-title">Language Selection</h3>
+                    <p class="placeholder-text">
+                        This modal will contain language selection options when JavaScript is enabled.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- How It Works Modal -->
+    <div class="modal-overlay" id="howItWorksModal">
+        <div class="modal-container how-works-modal">
+            <div class="modal-header how-works-header">
+                <div class="how-works-heading">
+                    <span class="how-works-badge"><i class="fas fa-bolt"></i> Quick Guide</span>
+                    <h2 class="modal-title">How WB FileTranslate Works</h2>
+                </div>
+                <button class="modal-close" aria-label="Close how it works modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-content how-works-content">
+                <p class="how-works-intro">
+                    Translate documents in a few clear steps while keeping full control of your file and output.
+                </p>
+
+                <div class="how-works-grid">
+                    <article class="how-works-card">
+                        <div class="how-works-step">1</div>
+                        <h3 class="how-works-card-title">Upload Document</h3>
+                        <p class="how-works-card-text">Choose PDF or DOCX. The app validates file type and size instantly.</p>
+                    </article>
+
+                    <article class="how-works-card">
+                        <div class="how-works-step">2</div>
+                        <h3 class="how-works-card-title">Extract & Review</h3>
+                        <p class="how-works-card-text">Extracted text appears in preview so you can verify the content before translating.</p>
+                    </article>
+
+                    <article class="how-works-card">
+                        <div class="how-works-step">3</div>
+                        <h3 class="how-works-card-title">Choose Language</h3>
+                        <p class="how-works-card-text">Select target language from the workspace settings.</p>
+                    </article>
+
+                    <article class="how-works-card">
+                        <div class="how-works-step">4</div>
+                        <h3 class="how-works-card-title">AI Translation</h3>
+                        <p class="how-works-card-text">A strict AI prompt returns translated text only, without extra commentary.</p>
+                    </article>
+
+                    <article class="how-works-card">
+                        <div class="how-works-step">5</div>
+                        <h3 class="how-works-card-title">Copy or Download</h3>
+                        <p class="how-works-card-text">Copy translated text or download it as TXT, MD, JSON, or HTML.</p>
+                    </article>
+                </div>
+
+                <div class="how-works-note">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Privacy-first flow with clear previews before final export.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts will be added after approval -->
+    <script>
+        // Simple script to set current year in footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+    </script>
+    <script>
+  document.getElementById("startTranslateBtn").addEventListener("click", function () {
+    window.location.href = "workspace.html";
+  });
+</script>
+<script>
+  document.getElementById("ctaUploadTrigger").addEventListener("click", function () {
+    window.location.href = "workspace.html";
+  });
+</script>
+<script src="main.js" defer></script>
+
+</body>
+</html>

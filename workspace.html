@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Translation Workspace | WB FileTranslate</title>
+    <link rel="stylesheet" href="workspace.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌐</text></svg>">
+</head>
+<body class="workspace-body" data-theme="light">
+   <!-- Header -->
+<header class="workspace-header">
+    <div class="header-container">
+
+        <!-- Logo -->
+        <a href="index.html" class="header-logo">
+            <div class="logo-icon">🌐</div>
+            <div class="logo-text">
+                <span class="logo-primary">WB</span>
+                <span class="logo-secondary">FileTranslate</span>
+            </div>
+        </a>
+
+        <!-- Navigation -->
+        <nav class="header-nav">
+
+            <a href="index.html" class="nav-link">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+
+            <a href="workspace.html" class="nav-link active">
+                <i class="fas fa-pen-nib"></i>
+                <span>Workspace</span>
+            </a>
+
+            <a href="privacy.html" class="nav-link">
+                <i class="fas fa-shield-alt"></i>
+                <span>Privacy</span>
+            </a>
+
+            <a href="about.html" class="nav-link">
+                <i class="fas fa-info-circle"></i>
+                <span>About</span>
+            </a>
+
+        </nav>
+
+        <!-- Header Actions -->
+        <div class="header-actions">
+
+            <!-- Theme Toggle (Same as index.html) -->
+            <button class="theme-toggle icon-only" id="themeToggle" aria-label="Toggle theme">
+    <i class="fas fa-moon"></i>
+</button>
+
+        </div>
+
+    </div>
+</header>
+
+    <!-- Main Content -->
+    <main class="workspace-main">
+        <!-- Page Hero -->
+        <section class="page-hero">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Translate your documents securely</h1>
+                    <p class="hero-subtitle">
+                        Upload any PDF or Word document. Your files stay in your browser — 
+                        no uploads, no accounts, complete privacy.
+                    </p>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <div class="stat-number">100%</div>
+                            <div class="stat-label">Local Processing</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">2,500+</div>
+                            <div class="stat-label">Languages</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">0</div>
+                            <div class="stat-label">Files Uploaded</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="visual-card">
+                        <div class="card-header">
+                            <div class="card-badge">
+                                <i class="fas fa-lock"></i>
+                                Secure
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="file-flow">
+                                <div class="file-item">
+                                    <div class="file-icon pdf">
+                                        <i class="fas fa-file-pdf"></i>
+                                    </div>
+                                    <div class="file-name">document.pdf</div>
+                                </div>
+                                <div class="flow-arrow">
+                                    <i class="fas fa-arrow-right"></i>
+                                </div>
+                                <div class="file-item">
+                                    <div class="file-icon word">
+                                        <i class="fas fa-file-word"></i>
+                                    </div>
+                                    <div class="file-name">translated.docx</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Workspace Area -->
+        <section class="workspace-area">
+            <div class="workspace-container">
+                <!-- Left Column: Upload -->
+                <div class="workspace-column upload-column">
+                    <div class="column-header">
+                        <div class="column-header-main">
+                            <h2 class="column-title">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                Upload Document
+                            </h2>
+                            <p class="column-subtitle">
+                                Supported: PDF, DOCX • Max 10MB • Up to 10 pages
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Upload Card -->
+                    <div class="upload-card">
+                        <div class="upload-zone" id="uploadZone">
+                            <div class="upload-zone-content">
+                                <div class="upload-icon">
+                                    <i class="fas fa-file-import"></i>
+                                </div>
+                                <h3 class="upload-title">Drop files here</h3>
+                                <p class="upload-subtitle">
+                                    Drag and drop your document directly into the browser
+                                </p>
+                                <div class="upload-button">
+                                    <button class="btn-primary btn-upload">
+                                        <i class="fas fa-folder-open"></i>
+                                        Browse Files
+                                    </button>
+                                </div>
+                                <p class="upload-hint">
+                                    <i class="fas fa-lock"></i>
+                                    Files are processed locally and never leave your device
+                                </p>
+                            </div>
+                            <input type="file" id="fileInput" accept=".pdf,.docx,.doc" class="file-input">
+                        </div>
+
+                        <!-- Upload Error State (hidden by default) -->
+                        <div class="upload-error hidden" id="uploadError" role="alert" aria-live="assertive">
+                            <div class="error-header">
+                                <div class="error-icon">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                                <div class="error-details">
+                                    <h4 class="error-title" id="errorTitle">Upload Failed</h4>
+                                    <p class="error-message" id="errorMessage">An error occurred during upload</p>
+                                </div>
+                            </div>
+                            <div class="error-actions">
+                                <button class="btn-secondary" id="retryUpload">
+                                    <i class="fas fa-redo"></i>
+                                    Try Again
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Detailed Progress Information -->
+                        <div class="upload-progress-info hidden" id="uploadProgressInfo">
+                            <div class="progress-stage">
+                                <span class="stage-label" id="currentStage">Extracting text</span>
+                                <span class="stage-time" id="stageTime">~5s remaining</span>
+                            </div>
+                            <div class="progress-stats">
+                                <div class="stat">
+                                    <span class="stat-label">Pages processed:</span>
+                                    <span class="stat-value" id="pagesProcessed">0/8</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-label">Characters:</span>
+                                    <span class="stat-value" id="charactersCount">0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Translation Progress Details -->
+                        <div class="translation-progress hidden" id="translationProgress">
+                            <div class="progress-header">
+                                <div class="progress-title">
+                                    <i class="fas fa-language"></i>
+                                    <h4>Translating Document</h4>
+                                </div>
+                                <div class="progress-percentage" id="translationPercent">0%</div>
+                            </div>
+                            <div class="progress-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Source:</span>
+                                    <span class="detail-value" id="sourceLanguage">Auto-detected</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Target:</span>
+                                    <span class="detail-value" id="targetLanguage">Spanish</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Quality:</span>
+                                    <span class="detail-value" id="translationQuality">High accuracy</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- File Requirements -->
+                        <div class="upload-requirements">
+                            <h4 class="requirements-title">
+                                <i class="fas fa-check-circle"></i>
+                                Requirements
+                            </h4>
+                            <ul class="requirements-list">
+                                <li class="requirement-item">
+                                    <i class="fas fa-file-pdf"></i>
+                                    <span>PDF Documents</span>
+                                    <span class="requirement-desc">Best for printing</span>
+                                </li>
+                                <li class="requirement-item">
+                                    <i class="fas fa-file-word"></i>
+                                    <span>Word Documents</span>
+                                    <span class="requirement-desc">DOCX & DOC formats</span>
+                                </li>
+                                <li class="requirement-item">
+                                    <i class="fas fa-database"></i>
+                                    <span>Maximum 10MB</span>
+                                    <span class="requirement-desc">For fast processing</span>
+                                </li>
+                                <li class="requirement-item">
+                                    <i class="fas fa-file-alt"></i>
+                                    <span>Up to 10 pages</span>
+                                    <span class="requirement-desc">Recommended limit</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Active State -->
+                        <div class="upload-active hidden">
+                            <div class="active-header">
+                                <div class="file-info">
+                                    <div class="file-icon pdf">
+                                        <i class="fas fa-file-pdf"></i>
+                                    </div>
+                                    <div class="file-details">
+                                        <h4 class="file-name">document-research.pdf</h4>
+                                        <div class="file-meta">
+                                            <span class="file-size">2.4 MB</span>
+                                            •
+                                            <span class="file-pages">8 pages</span>
+                                            •
+                                            <span class="file-status">Ready to translate</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="btn-secondary btn-replace">
+                                    <i class="fas fa-sync-alt"></i>
+                                    Replace
+                                </button>
+                            </div>
+                            <div class="active-progress">
+                                <div class="progress-label">
+                                    <span>Processing</span>
+                                    <span class="progress-percent">65%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 65%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Preview -->
+                <div class="workspace-column preview-column">
+                    <div class="column-header">
+                        <div class="column-header-main">
+                            <h2 class="column-title">
+                                <i class="fas fa-eye"></i>
+                                Document Preview
+                            </h2>
+                        </div>
+                        <div class="column-actions">
+                            <div class="page-controls">
+                                <button class="control-btn" disabled>
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <div class="page-info">
+                                    <span class="current-page">Page 1</span>
+                                    <span class="page-separator">/</span>
+                                    <span class="total-pages">8</span>
+                                </div>
+                                <button class="control-btn">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                            <div class="zoom-controls">
+                                <button class="control-btn">
+                                    <i class="fas fa-search-minus"></i>
+                                </button>
+                                <span class="zoom-level">100%</span>
+                                <button class="control-btn">
+                                    <i class="fas fa-search-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Preview Card -->
+                    <div class="preview-card">
+                        <!-- Empty State -->
+                        <div class="preview-empty">
+                            <div class="empty-illustration">
+                                <div class="illustration-circle">
+                                    <i class="fas fa-file-alt"></i>
+                                </div>
+                            </div>
+                            <h3 class="empty-title">No Document Loaded</h3>
+                            <p class="empty-description">
+                                Upload a file to see the preview here. 
+                                We'll show you exactly how your document looks before translation.
+                            </p>
+                            <div class="empty-features">
+                                <div class="feature">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Preserved formatting</span>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Page-by-page preview</span>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Zoom and navigation</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Document Preview -->
+                        <div class="document-preview hidden">
+                            <div class="document-content">
+                                <!-- Preview Content Container -->
+                                <div class="preview-content-container" id="previewContent">
+                                    <!-- JavaScript will populate this with document pages -->
+                                </div>
+                            </div>
+                            
+                            <!-- Preview Status Bar -->
+                            <div class="preview-status-bar hidden" id="previewStatus">
+                                <div class="status-item">
+                                    <i class="fas fa-font"></i>
+                                    <span id="characterCount">0 characters</span>
+                                </div>
+                                <div class="status-item">
+                                    <i class="fas fa-layer-group"></i>
+                                    <span id="formattingPreserved">Formatting preserved</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Loading Skeleton -->
+                        <div class="loading-skeleton hidden">
+                            <div class="skeleton-header"></div>
+                            <div class="skeleton-line"></div>
+                            <div class="skeleton-line"></div>
+                            <div class="skeleton-line short"></div>
+                            <div class="skeleton-line"></div>
+                            <div class="skeleton-line"></div>
+                            <div class="skeleton-line short"></div>
+                        </div>
+                    </div>
+
+                    <!-- Download Action (initially hidden & disabled) -->
+                    <button class="btn-success btn-action hidden" id="downloadButton" disabled aria-label="Download translated document">
+                        <i class="fas fa-download"></i>
+                        Download Translation
+                    </button>
+
+                    <!-- Download Options (hidden by default) -->
+                    <div class="download-options hidden" id="downloadOptions">
+                        <div class="options-header">
+                            <h4>Download Format</h4>
+                        </div>
+                        <div class="options-grid">
+                            <button class="format-option" data-format="docx" aria-label="Download as Word document">
+                                <i class="fas fa-file-word"></i>
+                                <span>Word (.docx)</span>
+                            </button>
+                            <button class="format-option" data-format="pdf" aria-label="Download as PDF">
+                                <i class="fas fa-file-pdf"></i>
+                                <span>PDF (.pdf)</span>
+                            </button>
+                            <button class="format-option" data-format="txt" aria-label="Download as plain text">
+                                <i class="fas fa-file-alt"></i>
+                                <span>Text (.txt)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Language Selection -->
+                    <div class="language-card">
+                        <div class="language-header">
+                            <h3 class="language-title">
+                                <i class="fas fa-globe"></i>
+                                Translation Settings
+                            </h3>
+                        </div>
+                        <div class="language-selectors">
+                            <div class="language-selector">
+                                <label class="language-label">Translate from</label>
+                                <div class="select-wrapper">
+                                    <div class="select-display">
+                                        <span class="language-flag">🌐</span>
+                                        <span class="language-name">Auto Detect</span>
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                </div>
+                                <!-- Hidden real select for logic (do not style or move) -->
+<select id="sourceLanguageSelect" hidden>
+    <option value="auto">Auto Detect</option>
+    <option value="en">English</option>
+    <option value="ar">Arabic</option>
+    <option value="fr">French</option>
+    <option value="es">Spanish</option>
+    <option value="de">German</option>
+    <option value="it">Italian</option>
+    <option value="pt">Portuguese</option>
+    <option value="ru">Russian</option>
+    <option value="zh">Chinese</option>
+    <option value="ja">Japanese</option>
+    <option value="ko">Korean</option>
+</select>
+
+                            </div>
+                            <button class="language-swap" aria-label="Swap languages">
+                                <i class="fas fa-exchange-alt"></i>
+                            </button>
+                            <div class="language-selector">
+                                <label class="language-label">Translate to</label>
+                                <div class="select-wrapper">
+                                    <div class="select-display">
+                                        <span class="language-flag">🇪🇸</span>
+                                        <span class="language-name">Spanish</span>
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                </div>
+                                <!-- Hidden real select for logic (do not style or move) -->
+<select id="targetLanguageSelect" hidden>
+    <option value="en">English</option>
+    <option value="ar">Arabic</option>
+    <option value="fr">French</option>
+    <option value="es">Spanish</option>
+    <option value="de">German</option>
+    <option value="it">Italian</option>
+    <option value="pt">Portuguese</option>
+    <option value="ru">Russian</option>
+    <option value="zh">Chinese</option>
+    <option value="ja">Japanese</option>
+    <option value="ko">Korean</option>
+</select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Status & CTA Section -->
+        <section class="status-section">
+            <div class="status-container">
+                <div class="status-card">
+                    <div class="status-header">
+                        <div class="status-step active">
+                            <div class="step-number">1</div>
+                            <div class="step-info">
+                                <div class="step-title">Upload Document</div>
+                                <div class="step-status">Ready</div>
+                            </div>
+                        </div>
+                        <div class="step-connector"></div>
+                        <div class="status-step">
+                            <div class="step-number">2</div>
+                            <div class="step-info">
+                                <div class="step-title">Review & Translate</div>
+                                <div class="step-status">Next</div>
+                            </div>
+                        </div>
+                        <div class="step-connector"></div>
+                        <div class="status-step">
+                            <div class="step-number">3</div>
+                            <div class="step-info">
+                                <div class="step-title">Download</div>
+                                <div class="step-status">Pending</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="status-content">
+                        <div class="status-message">
+                            <div class="message-icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                            <div class="message-content">
+                                <h3 class="message-title">Ready to translate</h3>
+                                <p class="message-text">
+                                    Upload a document to begin. Your file will be processed locally in your browser.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="status-actions">
+                            <button class="btn-secondary btn-action" id="howItWorksBtnWorkspace" type="button">
+                                <i class="fas fa-question-circle"></i>
+                                How It Works
+                            </button>
+                            <button class="btn-primary btn-action" disabled>
+                                <i class="fas fa-language"></i>
+                                Start Translation
+                            </button>
+                        </div>
+
+                        <div class="translated-result-panel hidden" id="translatedResultPanel">
+                            <div class="translated-result-header">
+                                <h4 class="translated-result-title">Translated Text Output</h4>
+                                <span class="translated-result-meta" id="translatedResultMeta">0 characters</span>
+                            </div>
+                            <textarea
+                                class="translated-result-text"
+                                id="translatedResultText"
+                                readonly
+                                placeholder="The translated text will appear here after translation."
+                            ></textarea>
+                            <div class="translated-result-actions">
+                                <button class="btn-secondary result-action-btn" id="copyTranslatedTextBtn" type="button">
+                                    <i class="fas fa-copy"></i>
+                                    Copy
+                                </button>
+                                <button class="btn-secondary result-action-btn" data-format="txt" type="button">
+                                    TXT
+                                </button>
+                                <button class="btn-secondary result-action-btn" data-format="md" type="button">
+                                    MD
+                                </button>
+                                <button class="btn-secondary result-action-btn" data-format="json" type="button">
+                                    JSON
+                                </button>
+                                <button class="btn-secondary result-action-btn" data-format="html" type="button">
+                                    HTML
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Active Status -->
+                        <div class="status-active hidden">
+                            <div class="active-message">
+                                <i class="fas fa-sync-alt fa-spin"></i>
+                                <div class="active-content">
+                                    <h3 class="active-title">Processing document</h3>
+                                    <p class="active-text">Extracting text from 8 pages...</p>
+                                </div>
+                            </div>
+                            <div class="active-progress">
+                                <div class="progress-info">
+                                    <span class="progress-text">Estimated time remaining:</span>
+                                    <span class="progress-time">~45 seconds</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="workspace-footer">
+        <div class="footer-container">
+            <!-- Brand -->
+            <div class="footer-brand">
+                <a href="#" class="footer-logo">
+                    <div class="logo-icon">🌐</div>
+                    <div class="logo-text">
+                        <span class="logo-primary">WB</span>
+                        <span class="logo-secondary">FileTranslate</span>
+                    </div>
+                </a>
+                <p class="footer-tagline">
+                    Privacy-first document translation in your browser.
+                </p>
+                <div class="footer-social">
+                    <a href="https://t.me/wassim_bah" class="social-link social-telegram" aria-label="Telegram" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-telegram-plane"></i>
+                    </a>
+                    <a href="https://www.instagram.com/wassim__bah__16/" class="social-link social-instagram" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://github.com/wassim12071973" class="social-link social-github" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-github"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Links -->
+            <div class="footer-links">
+                <div class="link-group">
+                    <h3 class="link-title">Product</h3>
+                    <a href="workspace-info.html" class="footer-link">Workspace</a>
+                    <a href="features.html" class="footer-link">Features</a>
+                    <a href="pricing.html" class="footer-link">Pricing</a>
+                    <a href="faq.html" class="footer-link">FAQ</a>
+                </div>
+                <div class="link-group">
+                    <h3 class="link-title">Resources</h3>
+                    <a href="documentation.html" class="footer-link">Documentation</a>
+                    <a href="api-reference.html" class="footer-link">API</a>
+                    <a href="support.html" class="footer-link">Support</a>
+                    <a href="community.html" class="footer-link">Community</a>
+                </div>
+                <div class="link-group">
+                    <h3 class="link-title">Company</h3>
+                    <a href="about.html" class="footer-link">About</a>
+                    <a href="privacy.html" class="footer-link">Privacy</a>
+                    <a href="terms.html" class="footer-link">Terms</a>
+                    <a href="contact.html" class="footer-link">Contact</a>
+                </div>
+            </div>
+
+            <!-- Newsletter -->
+            <div class="footer-newsletter">
+                <h3 class="newsletter-title">Stay Updated</h3>
+                <p class="newsletter-text">
+                    Get the latest on privacy-focused translation tools.
+                </p>
+                <div class="newsletter-form">
+                    <input type="email" class="newsletter-input" placeholder="Your email address">
+                    <button class="btn-secondary newsletter-btn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <div class="footer-bottom-container">
+                <p class="footer-copyright">
+                    &copy; 2025 WB FileTranslate. All rights reserved.
+                </p>
+                <div class="footer-legal">
+                    <a href="privacy-policy.html" class="legal-link">Privacy Policy</a>
+                    <a href="terms-of-service.html" class="legal-link">Terms of Service</a>
+                    <a href="cookie-policy.html" class="legal-link">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- How It Works Modal -->
+    <div class="how-it-works-modal hidden" id="howItWorksModal" role="dialog" aria-modal="true" aria-labelledby="howItWorksTitle">
+        <div class="how-it-works-dialog">
+            <div class="how-it-works-header">
+                <h3 class="how-it-works-title" id="howItWorksTitle">How WB FileTranslate Works</h3>
+                <button class="how-it-works-close" id="howItWorksCloseBtn" type="button" aria-label="Close how it works">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <p class="how-it-works-intro">
+                A fast, privacy-first flow to translate your document with AI and review results before downloading.
+            </p>
+
+            <div class="how-it-works-steps">
+                <article class="how-step-card">
+                    <div class="how-step-icon"><i class="fas fa-file-upload"></i></div>
+                    <h4 class="how-step-title">1. Upload File</h4>
+                    <p class="how-step-text">Upload a PDF or DOCX file. The app validates file type and size automatically.</p>
+                </article>
+
+                <article class="how-step-card">
+                    <div class="how-step-icon"><i class="fas fa-font"></i></div>
+                    <h4 class="how-step-title">2. Extract Text</h4>
+                    <p class="how-step-text">Text is extracted and shown in preview so you can verify content before translation.</p>
+                </article>
+
+                <article class="how-step-card">
+                    <div class="how-step-icon"><i class="fas fa-language"></i></div>
+                    <h4 class="how-step-title">3. Translate with AI</h4>
+                    <p class="how-step-text">A strict AI prompt translates only to the target language with no extra commentary.</p>
+                </article>
+
+                <article class="how-step-card">
+                    <div class="how-step-icon"><i class="fas fa-copy"></i></div>
+                    <h4 class="how-step-title">4. Copy or Download</h4>
+                    <p class="how-step-text">Review translated text, copy it instantly, or download it as TXT, MD, JSON, or HTML.</p>
+                </article>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container">
+        <div class="toast toast-success hidden">
+            <div class="toast-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="toast-content">
+                <div class="toast-title">File uploaded</div>
+                <div class="toast-message">document.pdf is ready for translation</div>
+            </div>
+            <button class="toast-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <!-- Error Toast (hidden by default) -->
+        <div class="toast toast-error hidden" id="errorToast" role="alert" aria-live="assertive">
+            <div class="toast-icon">
+                <i class="fas fa-exclamation-circle"></i>
+            </div>
+            <div class="toast-content">
+                <div class="toast-title" id="errorToastTitle">Error</div>
+                <div class="toast-message" id="errorToastMessage">Something went wrong</div>
+            </div>
+            <button class="toast-close" aria-label="Dismiss error message">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <!-- Processing Toast (hidden by default) -->
+        <div class="toast toast-processing hidden" id="processingToast" role="status" aria-live="polite">
+            <div class="toast-icon">
+                <i class="fas fa-sync-alt fa-spin"></i>
+            </div>
+            <div class="toast-content">
+                <div class="toast-title">Processing</div>
+                <div class="toast-message" id="processingToastMessage">Your document is being prepared</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Drag & Drop Overlay -->
+    <div class="drag-drop-overlay" id="dragDropOverlay">
+        <div class="drag-drop-content">
+            <div class="drag-drop-icon">
+                <i class="fas fa-cloud-upload-alt"></i>
+            </div>
+            <h2 class="drag-drop-title">Drop to Upload</h2>
+            <p class="drag-drop-text">Release your file to begin translation</p>
+        </div>
+    </div>
+    <script src="main.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://unpkg.com/mammoth/mammoth.browser.min.js"></script>
+
+<script type="module" src="workspace.js"></script>
+
+</body>
+</html>

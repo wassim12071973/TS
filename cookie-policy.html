@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cookie Policy | WB FileTranslate</title>
+  <meta name="description" content="This policy explains cookie usage, preference controls, and user options.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="content-pages.css">
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="topbar">
+      <a class="brand" href="index.html">WB FileTranslate</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="workspace.html">Workspace</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <button class="theme-toggle" id="themeToggleContent" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <span class="badge"><i class="fas fa-layer-group"></i>Legal</span>
+      <h1>Cookie Policy</h1>
+      <p class="subtitle">This policy explains cookie usage, preference controls, and user options.</p>
+      <div class="trust-strip">
+        <span class="trust-chip">Clear scope</span>
+        <span class="trust-chip">Operationally aligned</span>
+        <span class="trust-chip">Updated content</span>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel">
+        <h2>Overview</h2>
+
+        <div class="section">
+          <h3>Cookie Categories</h3>
+          <p>Essential cookies may support critical interface behavior. Preference cookies can improve usability such as retaining theme settings.</p>
+        </div>
+
+        <div class="section">
+          <h3>Control and Consent</h3>
+          <p>Users can manage cookie preferences through browser controls and policy-guided settings where applicable.</p>
+        </div>
+
+        <div class="section">
+          <h3>Policy Discipline</h3>
+          <p>Cookie usage remains constrained to justified product needs and reviewed as features evolve.</p>
+        </div>
+
+        <div class="note">
+          <i class="fas fa-check-circle"></i>
+          <span>For broader data handling context, review the Privacy Policy and Data Processing pages.</span>
+        </div>
+      </article>
+
+      <aside class="panel">
+        <h2>Key Points</h2>
+        <ul class="kp-list">
+          <li>Essential vs preference distinction</li>
+          <li>User control options</li>
+          <li>Minimal-use policy stance</li>
+          <li>Ongoing review commitments</li>
+        </ul>
+
+        <div class="update-box">
+          <strong>Update note:</strong> Cookie policy summary refreshed for current implementation.
+        </div>
+
+        <div class="footer-cta">
+          <a class="btn primary" href="workspace.html">Open Workspace</a>
+          <a class="btn ghost" href="index.html">Back to Landing</a>
+        </div>
+      </aside>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      var key = 'wb-translate-theme';
+      var saved = localStorage.getItem(key);
+      if (saved === 'dark' || saved === 'light') {
+        document.body.setAttribute('data-theme', saved);
+      }
+
+      var toggle = document.getElementById('themeToggleContent');
+      var icon = toggle ? toggle.querySelector('i') : null;
+
+      function syncIcon() {
+        if (!icon) return;
+        var dark = document.body.getAttribute('data-theme') === 'dark';
+        icon.className = dark ? 'fas fa-sun' : 'fas fa-moon';
+      }
+
+      syncIcon();
+
+      if (toggle) {
+        toggle.addEventListener('click', function () {
+          var current = document.body.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+          var next = current === 'dark' ? 'light' : 'dark';
+          document.body.setAttribute('data-theme', next);
+          localStorage.setItem(key, next);
+          syncIcon();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

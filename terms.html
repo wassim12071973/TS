@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms | WB FileTranslate</title>
+  <meta name="description" content="These terms outline fair usage expectations and operational boundaries for platform use.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="content-pages.css">
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="topbar">
+      <a class="brand" href="index.html">WB FileTranslate</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="workspace.html">Workspace</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <button class="theme-toggle" id="themeToggleContent" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <span class="badge"><i class="fas fa-layer-group"></i>Company</span>
+      <h1>Terms</h1>
+      <p class="subtitle">These terms outline fair usage expectations and operational boundaries for platform use.</p>
+      <div class="trust-strip">
+        <span class="trust-chip">Clear scope</span>
+        <span class="trust-chip">Operationally aligned</span>
+        <span class="trust-chip">Updated content</span>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel">
+        <h2>Overview</h2>
+
+        <div class="section">
+          <h3>Responsible Use</h3>
+          <p>Users must ensure uploaded content is lawful and that they hold rights to process and translate the material.</p>
+        </div>
+
+        <div class="section">
+          <h3>Service Boundaries</h3>
+          <p>Automated translation can contain errors in nuanced contexts; users should validate output before legal, medical, or financial decisions.</p>
+        </div>
+
+        <div class="section">
+          <h3>Change Management</h3>
+          <p>Terms may evolve as features or legal requirements change, with updates communicated through versioned page revisions.</p>
+        </div>
+
+        <div class="note">
+          <i class="fas fa-check-circle"></i>
+          <span>Detailed legal clauses are available in the Terms of Service document.</span>
+        </div>
+      </article>
+
+      <aside class="panel">
+        <h2>Key Points</h2>
+        <ul class="kp-list">
+          <li>Lawful content responsibility</li>
+          <li>Output verification requirement</li>
+          <li>Clear service limitations</li>
+          <li>Versioned terms updates</li>
+        </ul>
+
+        <div class="update-box">
+          <strong>Update note:</strong> Terms summary updated with current product scope.
+        </div>
+
+        <div class="footer-cta">
+          <a class="btn primary" href="workspace.html">Open Workspace</a>
+          <a class="btn ghost" href="index.html">Back to Landing</a>
+        </div>
+      </aside>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      var key = 'wb-translate-theme';
+      var saved = localStorage.getItem(key);
+      if (saved === 'dark' || saved === 'light') {
+        document.body.setAttribute('data-theme', saved);
+      }
+
+      var toggle = document.getElementById('themeToggleContent');
+      var icon = toggle ? toggle.querySelector('i') : null;
+
+      function syncIcon() {
+        if (!icon) return;
+        var dark = document.body.getAttribute('data-theme') === 'dark';
+        icon.className = dark ? 'fas fa-sun' : 'fas fa-moon';
+      }
+
+      syncIcon();
+
+      if (toggle) {
+        toggle.addEventListener('click', function () {
+          var current = document.body.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+          var next = current === 'dark' ? 'light' : 'dark';
+          document.body.setAttribute('data-theme', next);
+          localStorage.setItem(key, next);
+          syncIcon();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
